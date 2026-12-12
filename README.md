@@ -17,13 +17,17 @@ Each person edits only their own file, so nobody overwrites anyone else's work.
 
 ## Order of hand-off
 
-1. Mukisa: `01_tables_part1.sql`
-2. Evan: `02_tables_part2.sql`
-3. Jack: `03_tables_part3.sql`, then the data in `04_load_data.sql`
-4. Evan: the queries in `05_queries.sql`, with a screenshot of each result
-5. Mukisa: combines the files into one `Spotify_Final.sql` (see below) and finishes the report
+**Due: Thursday, December 17.**
 
-Due: December 20, 11:59 pm.
+| Step | Owner | Task | Target |
+|---|---|---|---|
+| 1 | Mukisa | `01_tables_part1.sql` | Sat, Dec 12 |
+| 2 | Evan | `02_tables_part2.sql` | Sun, Dec 13 |
+| 3 | Jack | `03_tables_part3.sql`, then the data in `04_load_data.sql` | Tue, Dec 15 |
+| 4 | Evan | The queries in `05_queries.sql`, with a screenshot of each result | Wed, Dec 16 |
+| 5 | Mukisa | Combine the files into one `Spotify_Final.sql` (see below), finish the report, and submit | Thu, Dec 17 |
+
+If you're running behind, say so in the group chat early so the next person can plan.
 
 ## How to build the database (MySQL Workbench)
 
