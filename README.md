@@ -21,13 +21,14 @@ Each person edits only their own file, so nobody overwrites anyone else's work.
 
 | Step | Owner | Task | Target |
 |---|---|---|---|
-| 1 | Mukisa | `01_tables_part1.sql` | Sat, Dec 12 |
-| 2 | Evan | `02_tables_part2.sql` | Sun, Dec 13 |
-| 3 | Jack | `03_tables_part3.sql`, then the data in `04_load_data.sql` | Tue, Dec 15 |
-| 4 | Evan | The queries in `05_queries.sql`, with a screenshot of each result | Wed, Dec 16 |
-| 5 | Mukisa | Combine the files into one `Spotify_Final.sql` (see below), finish the report, and submit | Thu, Dec 17 |
+| 1 | Mukisa | `01_tables_part1.sql` | Done (Fri, Dec 11) |
+| 2 | Evan | `02_tables_part2.sql` | Sat, Dec 12 |
+| 3 | Jack | `03_tables_part3.sql`, then the data in `04_load_data.sql` | Mon, Dec 14 |
+| 4 | Evan | The queries in `05_queries.sql`, with a screenshot of each result | Tue, Dec 15 |
+| 5 | Mukisa | Combine the files into one `Spotify_Final.sql` (see below) and finish the report | Wed, Dec 16 |
+| 6 | Mukisa | Final check and submit | Thu, Dec 17 |
 
-If you're running behind, say so in the group chat early so the next person can plan.
+Wednesday leaves a day of buffer before the deadline. If you're running behind, say so in the group chat early so the next person can plan.
 
 ## How to build the database (MySQL Workbench)
 

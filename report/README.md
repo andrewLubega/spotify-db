@@ -14,7 +14,7 @@ GitHub can't merge Word files, so please don't upload edited copies of the repor
 
 ## What to add
 
-- **Jack:** one line on how many rows each table holds, after loading the data (by Tue, Dec 15)
-- **Evan:** a screenshot of each query's result grid, saved in `screenshots/` (by Wed, Dec 16)
+- **Jack:** one line on how many rows each table holds, after loading the data (by Mon, Dec 14)
+- **Evan:** a screenshot of each query's result grid, saved in `screenshots/` (by Tue, Dec 15)
 
 Due: Thursday, December 17.
