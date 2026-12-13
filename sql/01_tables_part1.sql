@@ -22,7 +22,7 @@ CREATE TABLE SUBSCRIPTION_PLAN (
     max_accounts        TINYINT         NOT NULL DEFAULT 1,
     ad_supported        BOOLEAN         NOT NULL DEFAULT FALSE,
     offline_downloads   BOOLEAN         NOT NULL DEFAULT FALSE,
-    audio_quality       ENUM('LOW', 'Normal', 'High', 'Very High', 'Lossless') NOT NULL,
+    audio_quality       ENUM('Low', 'Normal', 'High', 'Very High', 'Lossless') NOT NULL,
     CONSTRAINT pk_subscription_plan PRIMARY KEY (plan_id),
     CONSTRAINT uq_plan_name         UNIQUE (plan_name),
     CONSTRAINT chk_plan_name        CHECK (plan_name IN ('Free', 'Student', 'Premium', 'Duo', 'Family')),
@@ -55,6 +55,7 @@ CREATE TABLE RECORD_LABEL (
     parent_label_id INT             NULL,
     CONSTRAINT pk_record_label  PRIMARY KEY (label_id),
     CONSTRAINT chk_label_name   CHECK (CHAR_LENGTH(TRIM(label_name)) > 0),
+    CONSTRAINT chk_label_country  CHECK (REGEXP_LIKE(country, '^[A-Z]{2}$', 'c')),   -- NEW
     CONSTRAINT chk_label_email  CHECK (contact_email IS NULL OR contact_email LIKE '%_@_%._%'),
     CONSTRAINT fk_label_parent  FOREIGN KEY (parent_label_id) REFERENCES RECORD_LABEL (label_id)
 );
@@ -72,7 +73,8 @@ CREATE TABLE PROFILE (
     CONSTRAINT pk_profile           PRIMARY KEY (profile_id),
     CONSTRAINT chk_profile_name     CHECK (CHAR_LENGTH(TRIM(display_name)) > 0),
     CONSTRAINT chk_profile_image    CHECK (profile_image_url IS NULL OR profile_image_url LIKE 'https://%'),
-    CONSTRAINT chk_followers        CHECK (REGEXP_LIKE(Country, '^[A-Z]{2}$', 'c'))
+    CONSTRAINT chk_profile_followers  CHECK (follower_count >= 0),                     -- NEW
+    CONSTRAINT chk_profile_country    CHECK (REGEXP_LIKE(country, '^[A-Z]{2}$', 'c'))  -- RENAMED from chk_followers
 );
 
 DESCRIBE PROFILE;
