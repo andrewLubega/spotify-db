@@ -1,3 +1,34 @@
+-- =====================================================================
+-- ISYS 464 Managing Enterprise Data  |  Spotify Database
+-- DATA LOAD (report section 6b)
+-- Owner: Jack ten Bosch
+--
+-- Run 01, 02 and 03 first. Insert parents before children, in this order:
+--   SUBSCRIPTION_PLAN, GENRE (top-level genres first, then subgenres),
+--   RECORD_LABEL (parent labels first), PROFILE, LISTENER, ARTIST,
+--   ALBUM, TRACK, CREDIT_ROLE, TRACK_CREDIT, CATALOG_LICENSE,
+--   PLAYLIST, PLAYLIST_TRACK, LISTENING_HISTORY, ARTIST_ACCESS
+--
+-- Rules the database will enforce while you load (it rejects bad rows):
+--   * country / region codes are two UPPERCASE letters (US, GB, SE)
+--   * PROFILE.profile_type must match the subtype table you insert into
+--   * one 'Editorial' PROFILE row for Spotify (no LISTENER/ARTIST row)
+--   * listeners must be at least 13; streams cannot be in the future
+--   * artists are signed only to Major/Independent labels (or NULL);
+--     unsigned artists release albums through a Distributor label
+--   * isrc_code: 2 letters + 3 letters/digits + 7 digits (GBAYE0000351)
+--   * seconds_played cannot exceed the track's duration_seconds
+--   * ARTIST_ACCESS: first row per artist is an Admin with granted_by NULL;
+--     later rows must be granted by an Admin of that same artist
+--   * each track gets exactly one 'Primary' credit
+--
+-- Suggested volume: 5 plans, ~8 genres, ~6 labels (include 1 distributor),
+-- ~25 profiles (15 listeners, 9 artists, 1 Editorial), ~12 albums,
+-- ~40 tracks, ~60 credits, ~15 licenses, ~6 playlists, ~40 playlist
+-- tracks, 100+ streams, ~8 access rows. Enough for GROUP BY and joins
+-- to return interesting results.
+-- =====================================================================
+
 USE spotify_db;
 
 INSERT INTO SUBSCRIPTION_PLAN VALUES
