@@ -30,8 +30,6 @@ CREATE TABLE SUBSCRIPTION_PLAN (
     CONSTRAINT chk_plan_accounts    CHECK (max_accounts BETWEEN 1 AND 6)
 );
 
-DESCRIBE SUBSCRIPTION_PLAN;
-
 CREATE TABLE GENRE (
     genre_id        INT             NOT NULL AUTO_INCREMENT,
     genre_name      VARCHAR(50)     NOT NULL,
@@ -42,8 +40,6 @@ CREATE TABLE GENRE (
     CONSTRAINT chk_genre_name   CHECK (CHAR_LENGTH(TRIM(genre_name)) > 0),
     CONSTRAINT fk_genre_parent  FOREIGN KEY (parent_genre_id) REFERENCES GENRE (genre_id)
 );
-
-DESCRIBE GENRE;
 
 CREATE TABLE RECORD_LABEL (
     label_id        INT             NOT NULL AUTO_INCREMENT,
@@ -60,8 +56,6 @@ CREATE TABLE RECORD_LABEL (
     CONSTRAINT fk_label_parent  FOREIGN KEY (parent_label_id) REFERENCES RECORD_LABEL (label_id)
 );
 
-DESCRIBE RECORD_LABEL;
-
 CREATE TABLE PROFILE (
     profile_id          INT             NOT NULL AUTO_INCREMENT,
     display_name        VARCHAR(100)    NOT NULL,
@@ -76,8 +70,6 @@ CREATE TABLE PROFILE (
     CONSTRAINT chk_profile_followers  CHECK (follower_count >= 0),                     -- NEW
     CONSTRAINT chk_profile_country    CHECK (REGEXP_LIKE(country, '^[A-Z]{2}$', 'c'))  -- RENAMED from chk_followers
 );
-
-DESCRIBE PROFILE;
 
 CREATE TABLE LISTENER (
     profile_id      INT                 NOT NULL,
@@ -96,8 +88,6 @@ CREATE TABLE LISTENER (
         ON DELETE CASCADE,
     CONSTRAINT fk_listener_plan     FOREIGN KEY (plan_id) REFERENCES SUBSCRIPTION_PLAN (plan_id)
 );
-
-DESCRIBE LISTENER;
 
 -- ---------------------------------------------------------------------
 -- Rules a CHECK constraint cannot enforce (they look at another table
