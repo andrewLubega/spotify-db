@@ -15,6 +15,8 @@ CREATE DATABASE spotify_db
     COLLATE utf8mb4_0900_ai_ci;
 USE spotify_db;
 
+-- SUBSCRIPTION_PLAN: the plans Spotify offers (Free, Student, Premium,
+-- Duo, Family). Every listener is on exactly one plan.
 CREATE TABLE SUBSCRIPTION_PLAN (
     plan_id             INT             NOT NULL AUTO_INCREMENT,
     plan_name           VARCHAR(20)     NOT NULL,
@@ -30,6 +32,8 @@ CREATE TABLE SUBSCRIPTION_PLAN (
     CONSTRAINT chk_plan_accounts    CHECK (max_accounts BETWEEN 1 AND 6)
 );
 
+-- GENRE: lookup list of genres. Unary relationship: a genre can be a
+-- subgenre of one parent genre (e.g., Trap under Hip-Hop).
 CREATE TABLE GENRE (
     genre_id        INT             NOT NULL AUTO_INCREMENT,
     genre_name      VARCHAR(50)     NOT NULL,
@@ -41,6 +45,8 @@ CREATE TABLE GENRE (
     CONSTRAINT fk_genre_parent  FOREIGN KEY (parent_genre_id) REFERENCES GENRE (genre_id)
 );
 
+-- RECORD_LABEL: majors, independents, and distributors (e.g., DistroKid).
+-- Unary relationship: a label can belong to one parent label.
 CREATE TABLE RECORD_LABEL (
     label_id        INT             NOT NULL AUTO_INCREMENT,
     label_name      VARCHAR(100)    NOT NULL,
@@ -51,11 +57,13 @@ CREATE TABLE RECORD_LABEL (
     parent_label_id INT             NULL,
     CONSTRAINT pk_record_label  PRIMARY KEY (label_id),
     CONSTRAINT chk_label_name   CHECK (CHAR_LENGTH(TRIM(label_name)) > 0),
-    CONSTRAINT chk_label_country  CHECK (REGEXP_LIKE(country, '^[A-Z]{2}$', 'c')),   -- NEW
+    CONSTRAINT chk_label_country  CHECK (REGEXP_LIKE(country, '^[A-Z]{2}$', 'c')),
     CONSTRAINT chk_label_email  CHECK (contact_email IS NULL OR contact_email LIKE '%_@_%._%'),
     CONSTRAINT fk_label_parent  FOREIGN KEY (parent_label_id) REFERENCES RECORD_LABEL (label_id)
 );
 
+-- PROFILE (supertype): every public page on Spotify. profile_type is the
+-- subtype discriminator; 'Editorial' profiles (Spotify) have no subtype row.
 CREATE TABLE PROFILE (
     profile_id          INT             NOT NULL AUTO_INCREMENT,
     display_name        VARCHAR(100)    NOT NULL,
@@ -67,10 +75,12 @@ CREATE TABLE PROFILE (
     CONSTRAINT pk_profile           PRIMARY KEY (profile_id),
     CONSTRAINT chk_profile_name     CHECK (CHAR_LENGTH(TRIM(display_name)) > 0),
     CONSTRAINT chk_profile_image    CHECK (profile_image_url IS NULL OR profile_image_url LIKE 'https://%'),
-    CONSTRAINT chk_profile_followers  CHECK (follower_count >= 0),                     -- NEW
-    CONSTRAINT chk_profile_country    CHECK (REGEXP_LIKE(country, '^[A-Z]{2}$', 'c'))  -- RENAMED from chk_followers
+    CONSTRAINT chk_profile_followers  CHECK (follower_count >= 0),
+    CONSTRAINT chk_profile_country    CHECK (REGEXP_LIKE(country, '^[A-Z]{2}$', 'c'))
 );
 
+-- LISTENER (subtype of PROFILE): a person who streams music.
+-- profile_id is both the primary key and a foreign key to PROFILE.
 CREATE TABLE LISTENER (
     profile_id      INT                 NOT NULL,
     email           VARCHAR(100)        NOT NULL,
@@ -89,13 +99,12 @@ CREATE TABLE LISTENER (
     CONSTRAINT fk_listener_plan     FOREIGN KEY (plan_id) REFERENCES SUBSCRIPTION_PLAN (plan_id)
 );
 
--- ---------------------------------------------------------------------
--- Rules a CHECK constraint cannot enforce (they look at another table
--- or at today's date), so a trigger checks them on insert and update.
--- ---------------------------------------------------------------------
+-- Cross-table rules enforced with triggers: a CHECK constraint cannot look
+-- at another table or at today's date.
 
 DELIMITER $$
 
+-- A LISTENER row must point to a Listener profile, and listeners must be 13+.
 CREATE TRIGGER trg_listener_before_insert
 BEFORE INSERT ON LISTENER 
 FOR EACH ROW
@@ -110,6 +119,7 @@ BEGIN
     END IF;
 END$$
 
+-- Keep the 13+ age rule when a date of birth is changed.
 CREATE TRIGGER trg_listener_before_update
 BEFORE UPDATE ON LISTENER
 FOR EACH ROW
@@ -120,6 +130,7 @@ BEGIN
     END IF;
 END$$
 
+-- A genre cannot be its own parent.
 CREATE TRIGGER trg_genre_before_update
 BEFORE UPDATE ON GENRE
 FOR EACH ROW
@@ -130,6 +141,7 @@ BEGIN
     END IF;
 END$$
 
+-- A record label cannot be its own parent.
 CREATE TRIGGER trg_label_before_update
 BEFORE UPDATE ON RECORD_LABEL
 FOR EACH ROW
