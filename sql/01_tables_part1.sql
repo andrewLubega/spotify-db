@@ -109,7 +109,7 @@ CREATE TRIGGER trg_listener_before_insert
 BEFORE INSERT ON LISTENER 
 FOR EACH ROW
 BEGIN
-    IF (SELECT profile_type FROM PROFILE WHERE profile_id = NEW.profile_id) <> 'LISTENER' THEN 
+    IF (SELECT profile_type FROM PROFILE WHERE profile_id = NEW.profile_id) <> 'Listener' THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'LISTENER rows must reference a PROFILE with profile_type = Listener';
     END IF;
