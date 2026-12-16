@@ -1,5 +1,6 @@
 USE spotify_db;
 
+-- Q1: active Premium listeners with email and price sorted by last name
 SELECT l.first_name,
        l.last_name,
        l.email,
@@ -11,6 +12,7 @@ WHERE l.account_status = 'Active'
   AND sp.plan_name = 'Premium'
 ORDER BY l.last_name ASC, l.first_name ASC;
 
+-- Q2: top 10 streamed tracks with primary artist and stream count
 SELECT t.title AS track_title,
        p.display_name AS primary_artist,
        COUNT(lh.listening_history_id) AS total_streams
@@ -24,6 +26,7 @@ GROUP BY t.track_id, t.title, p.display_name
 ORDER BY total_streams DESC, t.title ASC
 LIMIT 10;
 
+-- Q3: monthly listeners per artist in the last 28 days
 SELECT p.display_name AS artist_name,
        COUNT(DISTINCT lh.listener_id) AS monthly_listeners
 FROM PROFILE p
@@ -36,6 +39,7 @@ WHERE cr.role_name IN ('Primary', 'Featured')
 GROUP BY p.profile_id, p.display_name
 ORDER BY monthly_listeners DESC, p.display_name ASC;
 
+-- Q4: albums streamable in the US today
 SELECT a.title AS album_title,
        p.display_name AS artist_name,
        a.release_type,
@@ -49,6 +53,7 @@ WHERE cl.region = 'US'
   AND CURDATE() BETWEEN cl.start_date AND cl.end_date
 ORDER BY a.release_date DESC, a.title ASC;
 
+-- Q5: playlists with at least 3 tracks, track count, and total runtime
 SELECT pl.playlist_name,
        p.display_name AS owner_name,
        COUNT(pt.track_id) AS track_count,
@@ -62,6 +67,7 @@ GROUP BY pl.playlist_id, pl.playlist_name, p.display_name
 HAVING COUNT(pt.track_id) >= 3
 ORDER BY track_count DESC, pl.playlist_name ASC;
 
+-- Q6: tracks that have never been streamed
 SELECT t.track_id,
        t.title AS track_title,
        a.title AS album_title,
