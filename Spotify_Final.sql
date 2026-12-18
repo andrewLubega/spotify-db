@@ -178,8 +178,6 @@ DELIMITER ;
 -- Run 01_tables_part1.sql first: these tables reference PROFILE, GENRE and RECORD_LABEL.
 -- =====================================================================
 
-USE spotify_db;
-
 
 -- ARTIST (subtype of PROFILE): a performer or group in the catalog.
 -- label_id is NULL for independent (unsigned) artists.
@@ -302,8 +300,6 @@ DELIMITER ;
 -- Tables: CATALOG_LICENSE, PLAYLIST, PLAYLIST_TRACK, LISTENING_HISTORY, ARTIST_ACCESS
 -- Run 01 and 02 first: these tables reference ALBUM, TRACK, PROFILE, LISTENER and ARTIST.
 -- =====================================================================
-
-USE spotify_db;
 
 -- CATALOG_LICENSE: lets an album stream in one region for a period.
 -- The issuing label is the album's label (ALBUM.label_id).
@@ -434,8 +430,6 @@ DELIMITER ;
 -- have created dates). Catalog names (artists, albums, track titles, labels)
 -- are public information; listeners, playlists, streams, ISRC codes,
 -- durations and follower counts are made up.
-
-USE spotify_db;
 
 -- SUBSCRIPTION_PLAN (5)
 INSERT INTO SUBSCRIPTION_PLAN VALUES
@@ -898,8 +892,6 @@ INSERT INTO ARTIST_ACCESS (listener_id, artist_id, access_role, granted_by) VALU
   (13, 6, 'Admin', NULL),
   (14, 6, 'Reader', 13);
 
-
-USE spotify_db;
 
 -- Q1: active Premium listeners with email and price sorted by last name
 SELECT l.first_name,
